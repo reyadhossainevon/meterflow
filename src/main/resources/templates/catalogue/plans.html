@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>MeterFlow Catalogue</title>
+</head>
+<body>
+<h1>MeterFlow Plans &amp; Pricing</h1>
+<p th:if="${#lists.isEmpty(plans)}">No plans configured yet.</p>
+<div th:each="plan : ${plans}">
+    <h2>
+        <span th:text="${plan.name}">Plan Name</span>
+        (<code th:text="${plan.code}">plan-code</code>)
+    </h2>
+    <p>
+        Interval: <strong th:text="${plan.billingInterval}">MONTHLY</strong> |
+        Status: <strong th:text="${plan.status}">DRAFT</strong>
+    </p>
+    <p th:if="${plan.description != null}" th:text="${plan.description}">Description</p>
+    <ul>
+        <li th:each="version : ${plan.versions}">
+            <strong>v<span th:text="${version.versionNumber}">1</span></strong>
+            [<span th:text="${version.status}">DRAFT</span>]
+            - Currency: <span th:text="${version.currency}">USD</span>
+            <ul>
+                <li th:each="charge : ${version.charges}">
+                    <span th:text="${charge.displayName}">Charge</span>
+                    (<span th:text="${charge.pricingModel}">PER_UNIT</span>,
+                    included: <span th:text="${charge.includedUnits}">0</span>)
+                </li>
+            </ul>
+        </li>
+    </ul>
+</div>
+</body>
+</html>
